@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { Heart, Eye, Fuel, Gauge, Calendar } from 'lucide-react';
 import { Motorcycle } from '../App';
+import StripeCheckout from './StripeCheckout';
+
+
 
 interface CatalogProps {
   onViewDetails: (motorcycle: Motorcycle) => void;
@@ -151,6 +154,9 @@ const Catalog: React.FC<CatalogProps> = ({ onViewDetails }) => {
     },
   ];
 
+
+
+
   const filteredMotorcycles = motorcycles.filter(moto => {
     if (filter === 'all') return true;
     return moto.condition.toLowerCase() === filter;
@@ -175,6 +181,7 @@ const Catalog: React.FC<CatalogProps> = ({ onViewDetails }) => {
             Explora nuestra selección de motocicletas nuevas y usadas. 
             Encuentra la moto perfecta para ti.
           </p>
+            <StripeCheckout />
         </div>
 
         {/* Filter Buttons */}
